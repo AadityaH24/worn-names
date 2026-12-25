@@ -31,7 +31,19 @@ h1{font-size:27px;flex:1}
 #zoom button{width:44px;height:44px;border:0;border-radius:50%;background:var(--deep);color:#fff;font-size:22px;line-height:1}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:18px;margin:0}
 </style>
-<div id="top"><h1>Worn names</h1><label class="vh" for="pick">Choose a map</label><select id="pick"><option value="south">South India</option><option value="north">North India</option><option value="north-east">North East India</option><option value="island">The worn island</option></select></div>
+<style>
+#top{position:relative;z-index:5}#seek{height:44px;min-width:44px;border:2px solid var(--foam);border-radius:22px;background:var(--deep);color:#fff;font-weight:600;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:8px;flex:none}#seek svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#find{position:absolute;top:calc(100% - 2px);right:22px;width:min(440px,calc(100vw - 24px));max-height:min(74vh,620px);display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 10px 34px #04202a88;overflow:hidden}
+#q{height:52px;margin:10px 10px 6px;padding:0 16px;border:2px solid var(--first);border-radius:26px;font-size:18px;width:auto;background:#fff}#q::-webkit-search-cancel-button{display:none}
+#said{margin:0;padding:2px 20px 8px;color:var(--soft);font-size:15px}
+#out{overflow:auto;list-style:none;margin:0;padding:0;overscroll-behavior:contain}#out li+li{border-top:1px solid var(--rule)}
+#out button{width:100%;min-height:56px;text-align:left;border:0;background:none;padding:8px 20px;display:grid}#out button:hover,#out button:focus-visible{background:#e8f3f7;outline-offset:-3px;outline-color:var(--first)}
+#out .w{font-size:21px;line-height:1.25}#out .w mark{background:var(--sun);color:inherit;border-radius:2px}#out small{font-size:14.5px;color:var(--soft)}
+@media(max-width:600px){#top{gap:8px;padding:8px 10px}#pick{max-width:46vw;padding:0 8px}#seek{padding:0}#seek span{display:none}#find{right:12px}}
+</style>
+<div id="top"><h1>Worn names</h1><label class="vh" for="pick">Choose a map</label><select id="pick"><option value="south">South India</option><option value="north">North India</option><option value="north-east">North East India</option><option value="island">The worn island</option></select>
+<button id="seek" type="button" aria-expanded="false" aria-controls="find" aria-label="Search every name"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l5 5"/></svg><span>Search</span></button>
+<div id="find" role="search" hidden><input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Madras, Benares, காஞ்சிபுரம்" aria-label="Search every name, old or new, in any script"><p id="said" role="status"></p><ul id="out"></ul></div></div>
 <div id="isle" hidden></div>
 <div id="app">
 
@@ -99,6 +111,6 @@ table{border-collapse:collapse;width:100%}th{text-align:left;font-size:14px;font
 </style>
 <section id="panel" aria-label="Details"><nav role="tablist"><button role="tab" data-t="name">Name</button><button role="tab" data-t="log">Chronicle</button><button role="tab" data-t="ways">Changes</button><button role="tab" data-t="powers">Powers</button><button role="tab" data-t="sources">Sources</button><button id="grow" type="button" aria-label="Make this panel taller"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13l6-6 6 6"/></svg></button></nav><div id="body"></div></section>
 </div>
-<script src="maps/sources.js"></script><script src="maps/south.js"></script><script src="maps/north.js"></script><script src="maps/north-east.js"></script><script src="map.js"></script><script src="app.js"></script>
+<script src="maps/sources.js"></script><script src="maps/south.js"></script><script src="maps/north.js"></script><script src="maps/north-east.js"></script><script src="map.js"></script><script src="find.js"></script><script src="app.js"></script>
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
 </body></html>

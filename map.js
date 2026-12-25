@@ -15,14 +15,14 @@ globalThis.makeMap = function (cv, base, D, geo) {
   const wobAt = (X, Y) => wob[Math.min(G - 1, Math.max(0, Y * 2 | 0)) * G + Math.min(G - 1, Math.max(0, X * 2 | 0))], tiny = P => P.n === 'French India' ? .4 : 0;
   /* strength of a circle-sketched power at a point: above 0 is inside */
   const pull = (shape, x, y, w) => { let m = -9; for (const [lo, la, r] of shape) { const [a, b] = proj(lo, la); m = Math.max(m, 1 - Math.hypot(x - a, y - b) / (r * KY)); } return m + w * .8; };
-  const ruler = (p, y) => { let best = null, bs = 0; for (const a of active(y)) { let s = 0; if (typeof a.shape[0] === 'string') { if (p.n !== 'Puducherry') [[0, 0], [0, -1.6], [1.4, -1], [-1.4, -1], [1.6, 0], [-1.6, 0]].forEach(([u, v], i) => { if (!s && a.shape.some(n => inside(geo.states[n], p.x + u, p.y + v))) s = 1 - i * .1; }); } else s = pull(a.shape, p.x, p.y, wobAt(p.x, p.y)) + tiny(a.P); if (s > bs) { bs = s; best = a.P; } } return best; };
+  const ruler = (p, y) => { let best = null, bs = 0; for (const a of active(y)) { let s = 0; if (typeof a.shape[0] === 'string') { [[0, 0], [0, -1.6], [1.4, -1], [-1.4, -1], [1.6, 0], [-1.6, 0]].forEach(([u, v], i) => { if (!s && a.shape.some(n => inside(geo.states[n], p.x + u, p.y + v))) s = 1 - i * .1; }); } else s = pull(a.shape, p.x, p.y, wobAt(p.x, p.y)) + tiny(a.P); if (s > bs) { bs = s; best = a.P; } } return best; };
   const x = cv.getContext('2d'); let W = 1, Ht = 1, k = 1, cx = Wu / 2, cy = N / 2, fit = 1, boxes = [], first = true, zone = null, zoneKey = '';
   const view = D.view || [6, Wu - 6, 5, N - 5], [x0, x1, y0, y1] = view, S = (a, b) => [(a - cx) * k + W / 2, (b - cy) * k + Ht / 2], back = (a, b) => [(a - W / 2) / k + cx, (b - Ht / 2) / k + cy];
   const clamp = () => { k = Math.max(fit * .95, Math.min(fit * 12, k)); cx = Math.max(x0, Math.min(x1, cx)); cy = Math.max(y0, Math.min(y1, cy)); };
   const path = (c, rings, f) => { c.beginPath(); for (const r of rings) { r.forEach((p, i) => { const q = f(p[0], p[1]); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.closePath(); } };
   /* territories are worked out once per change and kept as a picture */
   function zones(year) {
-    const act = active(year), key = act.map(a => a.P.n + a.shape.length + JSON.stringify(a.shape[0])).join('|'); if (key === zoneKey) return; zoneKey = key;
+    const act = active(year), key = (year >= 1975) + act.map(a => a.P.n + a.shape.length + JSON.stringify(a.shape[0])).join('|'); if (key === zoneKey) return; zoneKey = key;
     const Z = 1080, q = Z / N, Zw = Math.round(Wu * q), Gw = Math.ceil(Wu * 2), Gh = 360, c = document.createElement('canvas'); c.width = Zw; c.height = Z; const g = c.getContext('2d'); g.save(); path(g, geo.land, (a, b) => [a * q, b * q]); g.clip(); const names = [];
     const poly = act.filter(a => typeof a.shape[0] === 'string'), blob = act.filter(a => typeof a.shape[0] !== 'string');
     for (const a of poly) for (const n of a.shape) { path(g, geo.states[n], (u, v) => [u * q, v * q]); g.fillStyle = a.P.c; g.globalAlpha = .3; g.fill('evenodd'); g.globalAlpha = .9; g.strokeStyle = '#5b4a3c'; g.lineWidth = 2.2; if (a.shape.length < 5) g.stroke(); }
@@ -31,6 +31,9 @@ globalThis.makeMap = function (cv, base, D, geo) {
       for (let i = 0; i < Gw * Gh; i++) { const X = (i % Gw + .5) / 2, Y = ((i / Gw | 0) + .5) / 2; let b = -1, m = 0; blob.forEach((a, j) => { const s = pull(a.shape, X, Y, wobAt(X, Y)) + tiny(a.P); if (s > m && !(a.P.n === 'French India' && s < .4)) { m = s; b = j; } }); own[i] = b; if (b >= 0) { const s = sum[b]; s[0] += X; s[1] += Y; s[2]++; } }
       for (let i = 0; i < Gw * Gh; i++) { const b = own[i]; if (b < 0) continue; const e = [i - 1, i + 1, i - Gw, i + Gw].some(j => own[j] !== b); d.data.set([...cols[b], e ? 170 : 84], i * 4); }
       t.putImageData(d, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.globalAlpha = 1; g.drawImage(im, 0, 0, Gw / 2 * q, Z); blob.forEach((a, j) => { const s = sum[j]; if (s[2]) names.push({ P: a.P, x: s[0] / s[2], y: s[1] / s[2], a: s[2] }); }); }
+    /* the rest of modern India: thin state lines, then the national boundary */
+    if (year >= 1975 && geo.india) { const has = new Set(poly.flatMap(a => a.shape)); g.globalAlpha = .55; g.strokeStyle = '#6b5a4c'; g.lineWidth = 1.4; for (const n in geo.states) if (!has.has(n)) { path(g, geo.states[n], (u, v) => [u * q, v * q]); g.stroke(); }
+      g.globalAlpha = 1; g.strokeStyle = '#3a2430'; g.lineWidth = 4; g.lineJoin = 'round'; for (const l of geo.india) { g.beginPath(); l.forEach((p, i) => i ? g.lineTo(p[0] * q, p[1] * q) : g.moveTo(p[0] * q, p[1] * q)); g.stroke(); } }
     g.restore(); zone = { c, names };
   }
   function river(pts, w, col) { x.strokeStyle = col; x.lineWidth = w; x.beginPath(); pts.forEach((p, i) => { const q = S(p[0], p[1]); i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); }); x.stroke(); }

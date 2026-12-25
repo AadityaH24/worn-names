@@ -13,6 +13,7 @@ All sources are listed in `maps/sources.js` and in the app's Sources tab.
 Text drawn from Wikipedia: CC BY-SA 4.0. Pleiades: CC BY 3.0. Natural Earth and NOAA ETOPO5: public domain.
 The older books are out of copyright and come from Project Gutenberg.
 
-## Before going public
-State outlines come from Natural Earth and have no legal standing. India has rules on how its external
-boundaries may be shown, so check the outlines against Survey of India maps first.
+## Boundaries
+Modern state and national boundaries are simplified from the Survey of India Administrative Boundary Database,
+which India's 2021 geospatial guidelines name as the standard for political maps. The Survey of India has not
+checked or certified this app. If it publishes a newer edition, the outlines in `maps/*-geo.js` need rebuilding.

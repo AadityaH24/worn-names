@@ -1,6 +1,6 @@
 /* North India. Form: [year, name, kind, note, how to say an uncertain date, sources]. */
 MAPS.north = { title: 'North India', short: 'North', ext: [72.6, 88.4, 21.7, 32.9], start: -500, open: 'Varanasi', marks: [[1, '1 CE'], [1000, '1000'], [1526, '1526']], seas: [],
- note: 'The map stops short of Kashmir and Ladakh, where the borders are disputed. Many well-known cities, Jaipur among them, are missing because I had no source to hand for their names.',
+ note: 'The picture ends at about 33° north, so only the southern edges of Jammu and Kashmir and of Ladakh are on it. Many well-known cities, Jaipur among them, are missing because I had no source to hand for their names.',
  places: [
  { n: 'Delhi', at: [77.21, 28.65], w: 9, na: ['hi', 'दिल्ली'], means: 'Unsettled. It may come from dil, an old Hindi word for a height, or from a word for “threshold”, or from a king called Dhillu.', mc: 'hj:Delhi wDe',
    f: [[-500, 'Indraprastha', 'own', 'The capital of the Kurus. It is traditionally placed at Purana Qila, though digging there has not found the city the epic describes.', 'Epic tradition', 'maha wDe'], [1052, 'Dhillika', 'own', 'Anang Pal builds the fort of Lal Kot. Some historians think Dhillika is the original name.', '', 'wDe'], [1205, 'Dehli', 'abroad', 'Written this way in Persian, soon after Muhammad of Ghor’s conquest.', '', 'hj:Delhi'], [1638, 'Shahjahanabad', 'rename', 'Shah Jahan’s new walled capital, now Old Delhi.', '', 'wDe'], [1911, 'Delhi', 'official', 'The British move their capital here. The new city was named New Delhi in 1927 and opened in 1931.', '', 'wDe']],
@@ -91,12 +91,14 @@ MAPS.north = { title: 'North India', short: 'North', ext: [72.6, 88.4, 21.7, 32.
  { n: 'Marathas', c: '#e08a1e', cap: 'Gwalior, for the Sindhias', y: 'in the north from 1737', s: 'They took Delhi in 1757 and lost terribly at Panipat in 1761. The Sindhia family stayed on at Gwalior.', p: [[1757, 1803, [[77.2, 25.4, 1.9], [76.2, 23.3, 1.7], [79, 23, 1.4]]]], src: 'tl hj:Gwalior' },
  { n: 'Sikh Empire', c: '#c79a1a', cap: 'Lahore', y: '1801 to 1849', s: 'Ranjit Singh’s kingdom, which reached Kashmir and Peshawar.', p: [[1801, 1849, [[74, 31.4, 1.7]]]], src: 'tl wAm' },
  { n: 'British rule', c: '#b0392b', cap: 'Calcutta, then Delhi', y: '1764 to 1947', s: 'It grew from the victory at Buxar. Princely states, not drawn here, kept much of Rajasthan and central India.', p: [[1764, 1803, [[85.4, 25.4, 1.9], [83, 25.3, .7]]], [1803, 1849, [[85.4, 25.4, 1.9], [82.6, 25.4, 1], [78.6, 28.2, 1.7], [79.6, 23.4, 1.3]]], [1849, 1947, [[85.4, 25.2, 2.1], [82, 26.6, 2], [78.8, 28.2, 2], [74.7, 31, 2], [79.8, 23.2, 1.7]]]], src: 'tl hj:Oudh hj:Cawnpore' },
- { n: 'India, before today’s states', c: '#2b7f9a', cap: 'New Delhi', y: '1947 to 2000 here', s: 'State lines moved several times in these years. The map leaves them out and does not guess.', p: [[1947, 2000, ['Punjab', 'Haryana', 'Himachal Pradesh', 'Uttarakhand', 'Delhi', 'Uttar Pradesh', 'Rajasthan', 'Madhya Pradesh', 'Bihar', 'Jharkhand', 'Chhattisgarh']]], src: 'tl' },
- { n: 'Uttar Pradesh', c: '#d0672a', cap: 'Lucknow', y: 'named in 1950', s: 'Until 1950 it was the United Provinces. The initials did not have to change.', p: [[2000, 9999, ['Uttar Pradesh']]], src: 'ren ne' },
- { n: 'Uttarakhand', alt: [[2000, 'Uttaranchal'], [2007, 'Uttarakhand']], c: '#2b9a8f', cap: 'Dehradun', y: 'renamed in 2007', s: 'Called Uttaranchal until 2007.', p: [[2000, 9999, ['Uttarakhand']]], src: 'ren ne' },
- { n: 'Punjab', c: '#c79a1a', cap: 'Chandigarh', y: 'today', s: 'Persian for “five rivers”.', p: [[2000, 9999, ['Punjab']]], src: 'hj:Punjaub ne' },
- { n: 'Bihar', c: '#5d6bc0', cap: 'Patna', y: 'today', s: 'Named after a town, which was named after a vihara, a Buddhist monastery.', p: [[2000, 9999, ['Bihar']]], src: 'hj:Behar ne' },
- ...[['Haryana', '#5f8f4c', 'Chandigarh'], ['Himachal Pradesh', '#5d8fc0', 'Shimla'], ['Delhi', '#b0392b', 'New Delhi'], ['Rajasthan', '#c95f8f', 'Jaipur'], ['Madhya Pradesh', '#8a4fbf', 'Bhopal'], ['Jharkhand', '#3f8f4f', 'Ranchi'], ['Chhattisgarh', '#a0522d', 'Raipur']].map(([n, c, cap]) => ({ n, c, cap, y: 'today', s: 'Drawn from its modern outline.', p: [[2000, 9999, [n]]], src: 'ne', quiet: n === 'Delhi' })),
+ { n: 'India, before today’s states', c: '#2b7f9a', cap: 'New Delhi', y: '1947 to 2000 here', s: 'State lines moved several times in these years. The map leaves them out and does not guess.', p: [[1947, 2000, ['Punjab', 'Haryana', 'Himachal Pradesh', 'Uttarakhand', 'Delhi', 'Uttar Pradesh', 'Rajasthan', 'Madhya Pradesh', 'Bihar', 'Jharkhand', 'Chhattisgarh', 'Jammu and Kashmir', 'Ladakh', 'Chandigarh']]], src: 'tl' },
+ { n: 'Uttar Pradesh', c: '#d0672a', cap: 'Lucknow', y: 'named in 1950', s: 'Until 1950 it was the United Provinces. The initials did not have to change.', p: [[2000, 9999, ['Uttar Pradesh']]], src: 'ren soi' },
+ { n: 'Uttarakhand', alt: [[2000, 'Uttaranchal'], [2007, 'Uttarakhand']], c: '#2b9a8f', cap: 'Dehradun', y: 'renamed in 2007', s: 'Called Uttaranchal until 2007.', p: [[2000, 9999, ['Uttarakhand']]], src: 'ren soi' },
+ { n: 'Punjab', c: '#c79a1a', cap: 'Chandigarh', y: 'today', s: 'Persian for “five rivers”.', p: [[2000, 9999, ['Punjab']]], src: 'hj:Punjaub soi' },
+ { n: 'Bihar', c: '#5d6bc0', cap: 'Patna', y: 'today', s: 'Named after a town, which was named after a vihara, a Buddhist monastery.', p: [[2000, 9999, ['Bihar']]], src: 'hj:Behar soi' },
+ { n: 'Jammu and Kashmir', c: '#6a7f3a', cap: 'Srinagar and Jammu', y: 'a union territory since 31 October 2019', s: 'It was one state with Ladakh until then. Only its southern edge is on this map.', p: [[2000, 2019, ['Jammu and Kashmir', 'Ladakh']], [2019, 9999, ['Jammu and Kashmir']]], src: 'pib soi' },
+ { n: 'Ladakh', c: '#7a6fa8', cap: 'Leh', y: 'a union territory since 31 October 2019', s: 'Made up of the Leh and Kargil districts. Only its southern edge is on this map.', p: [[2019, 9999, ['Ladakh']]], src: 'pib soi' },
+ ...[['Haryana', '#5f8f4c', 'Chandigarh'], ['Himachal Pradesh', '#5d8fc0', 'Shimla'], ['Delhi', '#b0392b', 'New Delhi'], ['Rajasthan', '#c95f8f', 'Jaipur'], ['Madhya Pradesh', '#8a4fbf', 'Bhopal'], ['Jharkhand', '#3f8f4f', 'Ranchi'], ['Chhattisgarh', '#a0522d', 'Raipur']].map(([n, c, cap]) => ({ n, c, cap, y: 'today', s: 'Drawn from its modern outline.', p: [[2000, 9999, [n]]], src: 'soi', quiet: n === 'Delhi' })),
  ],
  events: [
  [-500, 'Sixteen great states share the north. Some have kings and some, like the Vajjis, have assemblies.', ['Vaishali', 'Varanasi', 'Rajgir', 'Ujjain', 'Mathura', 'Kaushambi', 'Shravasti'], '6th century BCE', 'maha tl'],
@@ -136,6 +138,7 @@ MAPS.north = { title: 'North India', short: 'North', ext: [72.6, 88.4, 21.7, 32.
  [2007, 'Uttaranchal becomes Uttarakhand.', [], '', 'ren'],
  [2016, 'Gurgaon becomes Gurugram.', ['Gurugram'], '', 'ren'],
  [2018, 'Allahabad becomes Prayagraj.', ['Prayagraj'], '', 'ren'],
+ [2019, 'Jammu and Kashmir becomes two union territories, Jammu and Kashmir, and Ladakh, on 31 October.', [], '', 'pib'],
  [2021, 'Hoshangabad becomes Narmadapuram.', ['Narmadapuram'], '', 'ren'],
  ],
  ways: [
