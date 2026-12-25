@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worn names</title>
+<meta name="claude:search" content="An atlas of Indian place names through time, with a picker for South India, North India, North East India and an invented island. Scrub or play a timeline to watch names, kingdoms and states change on a painted relief map, and tap a place for its recorded forms, meaning, legends and cited sources. A historical atlas, etymology map and interactive timeline.">
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Serif+Kannada&family=Noto+Serif+Malayalam&family=Noto+Serif+Tamil&family=Noto+Serif+Telugu&family=Noto+Serif+Devanagari&family=Noto+Serif+Bengali&family=Noto+Serif+Gurmukhi&family=Noto+Sans+Meetei+Mayek&display=swap" rel="stylesheet">
+<meta name="description" content="How Indian place names changed over 2,500 years, on maps you can play through time, with sources.">
+<meta name="theme-color" content="#0b5a68"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light;--sea:#0b5a68;--deep:#084653;--ink:#10252d;--soft:#4b6068;--paper:#fff;--first:#14507a;--new:#b0124a;--sun:#ffd447;--foam:#d9f0e8;--rule:#dde5e4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,.w{font-family:"Gentium Book Plus",Gentium,Georgia,serif}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:700}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}#panel :focus-visible{outline-color:var(--first)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[lang]{font-family:"Noto Serif Tamil","Noto Serif Kannada","Noto Serif Malayalam","Noto Serif Telugu","Noto Serif Devanagari","Noto Serif Bengali","Noto Serif Gurmukhi","Noto Sans Meetei Mayek","Noto Sans Tamil","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Telugu",serif}[lang=en]{font-family:"Instrument Sans",system-ui,sans-serif}
+</style></head><body>
+<style>
+body{display:flex;flex-direction:column}#top{display:flex;align-items:center;gap:14px;padding:8px 16px;color:#fff;flex:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#pick{height:44px;border:2px solid var(--foam);border-radius:22px;background:var(--deep);color:#fff;font:600 16px "Instrument Sans",system-ui,sans-serif;padding:0 14px;max-width:54vw}#top h1{white-space:nowrap}
+#isle{flex:1;min-height:0}#isle iframe{width:100%;height:100%;border:0;display:block}
+#app{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr) auto 44%/minmax(0,1fr);transition:grid-template .25s}
+#app.tall{grid-template-rows:minmax(0,1fr) auto 70%}
+h1{font-size:27px;flex:1}
+#map{position:relative;overflow:hidden;touch-action:none;background:var(--sea)}
+#map canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#zoom{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}#zoom.tr{bottom:auto;top:8px}#zoom.bl{right:auto;left:10px}.tall #zoom{display:none}
+#zoom button{width:44px;height:44px;border:0;border-radius:50%;background:var(--deep);color:#fff;font-size:22px;line-height:1}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:18px;margin:0}
+</style>
+<div id="top"><h1>Worn names</h1><label class="vh" for="pick">Choose a map</label><select id="pick"><option value="south">South India</option><option value="north">North India</option><option value="north-east">North East India</option><option value="island">The worn island</option></select></div>
+<div id="isle" hidden></div>
+<div id="app">
+
+<div id="map"><canvas id="cv" tabindex="0" role="img" aria-label="Map. The Name tab lists every place on it."></canvas><p id="load">Unrolling the map…</p><div id="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div></div>
+<style>
+#time{background:var(--deep);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 16px 6px}
+#play{width:48px;height:48px;border-radius:50%;border:0;background:var(--sun);color:var(--ink);display:grid;place-items:center}
+#play svg{width:20px;height:20px;fill:currentColor}
+#year{font:700 26px/1 "Gentium Book Plus",Georgia,serif;min-width:74px;text-align:right;font-variant-numeric:tabular-nums}
+#track{position:relative;height:52px}
+#marks{position:absolute;inset:0 11px;pointer-events:none}
+#marks i{position:absolute;width:7px;height:7px;border-radius:50%;margin-left:-3.5px;top:3px;background:#7cc3ea}
+
+#marks span{position:absolute;top:35px;font-size:13px;line-height:1.1;white-space:nowrap;transform:translateX(-50%);color:var(--foam)}
+#marks span::before{content:"";position:absolute;left:50%;top:-9px;height:7px;border-left:2px solid var(--foam)}
+#scrub{-webkit-appearance:none;appearance:none;position:absolute;left:0;right:0;top:3px;width:100%;height:36px;margin:0;background:none}
+#scrub::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--sun) var(--p,100%),#3d7f8b var(--p,100%))}
+#scrub::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--sun) var(--p,100%),#3d7f8b var(--p,100%))}
+#scrub::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;border:4px solid var(--sun)}
+#scrub::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--sun)}
+</style>
+<div id="time"><button id="play" type="button" aria-label="Play the history"></button><div id="track"><div id="marks" aria-hidden="true"></div><input id="scrub" type="range" min="-300" max="2026" value="2026" aria-label="Year"></div><div id="year">2026</div></div>
+<style>
+#panel{background:var(--paper);display:flex;flex-direction:column;min-height:0}
+nav{display:flex;border-bottom:1px solid var(--rule);padding:0 8px;flex:none}
+.ct{font:600 12px "Instrument Sans",sans-serif;margin-left:3px;line-height:0}.ct a{color:var(--first);text-decoration:none;padding:4px 2px}.refs,.bib{margin:0;padding-left:22px;font-size:15px}.refs li,.bib li{margin-bottom:7px}.refs a,.bib a,.src1 a{color:var(--first)}.evsrc{margin:4px 0 0;font-size:13.5px;color:var(--soft)}.row+.evsrc{padding:0 0 9px 74px;border-bottom:1px solid var(--rule)}
+nav button{border:0;background:none;height:46px;padding:0 10px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent;flex:1 1 auto;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--first)}
+nav #grow{flex:none;width:44px;padding:0;display:grid;place-items:center}#grow svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}.tall #grow svg{transform:rotate(180deg)}
+#body{overflow:auto;flex:1;padding:16px 18px 28px;overscroll-behavior:contain}
+h2{font-size:40px;overflow-wrap:anywhere}
+.A{color:var(--first)}.B{color:var(--new)}.native{font-size:24px;line-height:1.3;margin:4px 0 0}.src{font-size:14px;color:var(--soft);margin:18px 0 0}.src a{color:var(--first)}.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.meta{margin:4px 0 0;color:var(--soft)}
+.said{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
+.said .w{font-size:20px;margin-right:4px}
+.btn{min-height:44px;border:2px solid var(--ink);background:none;border-radius:22px;padding:4px 16px;font-weight:600}
+.btn.on{background:var(--ink);color:#fff}
+.parts{display:flex;flex-wrap:wrap;gap:6px 26px;margin:20px 0 0;padding:0}
+.parts div{display:grid}.parts .w{font-size:25px;line-height:1.15;font-style:italic}.parts small{font-size:15px;color:var(--soft)}
+.says{font-size:18px;line-height:1.4;margin:12px 0 0;max-width:60ch}
+.note{margin:16px 0 0;padding:12px 16px;background:#e8f3f7;border-radius:12px;max-width:62ch}
+.note.pink{background:#fdeaf0}.note.sun{background:#fff3c4}
+.note button,.link{border:0;background:none;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:left}
+h3{font-size:22px;margin:24px 0 8px}
+ol.st{list-style:none;margin:0;padding:0}
+ol.st li{display:grid;grid-template-columns:62px 14px minmax(0,1fr);gap:0 10px;padding-bottom:14px;position:relative}
+ol.st li>i{width:12px;height:12px;border-radius:50%;margin-top:9px;background:currentColor;box-shadow:0 0 0 3px #fff;z-index:1}
+ol.st li:not(:last-child)::after{content:"";position:absolute;left:77px;top:14px;bottom:-10px;border-left:2px solid var(--rule)}
+ol.st .y{color:var(--soft);font-variant-numeric:tabular-nums;padding-top:3px;text-align:right}
+ol.st .w{font-size:23px;line-height:1.25}ol.st p{margin:0;color:var(--ink)}
+ol.st li.later{opacity:.45}ol.st li.now .w{background:var(--sun);box-shadow:0 0 0 4px var(--sun);border-radius:3px}
+.row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;width:100%;text-align:left;border:0;background:none;padding:9px 0 2px;min-height:44px}
+.row>span:first-child{color:var(--soft);font-variant-numeric:tabular-nums;text-align:right}
+.row.sel{background:#fff3c4;box-shadow:-18px 0 0 #fff3c4,18px 0 0 #fff3c4}.row.later{opacity:.45}
+.row b{font-weight:700}
+.rule{border-bottom:1px solid var(--rule);padding:14px 0}
+.rule h3{margin:0;font-size:22px}.rule p{margin:4px 0 0;max-width:62ch}.rule .ex{font-size:19px;margin-top:8px}.rule .btn{margin-top:10px}
+.live p{margin:0 0 12px;max-width:52ch;color:var(--soft)}.live p b{font-variant-numeric:tabular-nums;margin-right:6px}.live p:first-child{font:400 25px/1.3 "Gentium Book Plus",Georgia,serif;color:var(--ink);margin-bottom:20px}.live p:first-child b{color:var(--first)}
+.intro{margin:0 0 18px;font-size:17px;max-width:56ch}
+.lead{margin:0 0 6px;max-width:62ch}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:14px;font-weight:600;padding:6px 8px 6px 0;border-bottom:2px solid var(--ink);vertical-align:bottom}td{padding:6px 8px 6px 0;border-bottom:1px solid var(--rule)}td.w{font-size:19px}
+.all{columns:2;column-gap:18px;padding:0;margin:0;list-style:none}.all button{border:0;background:none;padding:0;min-height:36px;font-size:18px;text-align:left}
+@media(max-width:600px){#zoom{display:grid}h1{font-size:23px}nav button{padding:0 7px;font-size:15px}nav{padding:0 4px}}
+@media(min-width:900px){#app,#app.tall{grid-template:minmax(0,1fr) auto/minmax(0,1fr) 440px}#panel{grid-column:2;grid-row:1/3}nav #grow{display:none}h1{font-size:34px}#top{padding:12px 22px}#body{padding:20px 26px 40px}h2{font-size:50px}}
+</style>
+<section id="panel" aria-label="Details"><nav role="tablist"><button role="tab" data-t="name">Name</button><button role="tab" data-t="log">Chronicle</button><button role="tab" data-t="ways">Changes</button><button role="tab" data-t="powers">Powers</button><button role="tab" data-t="sources">Sources</button><button id="grow" type="button" aria-label="Make this panel taller"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13l6-6 6 6"/></svg></button></nav><div id="body"></div></section>
+</div>
+<script src="maps/sources.js"></script><script src="maps/south.js"></script><script src="maps/north.js"></script><script src="maps/north-east.js"></script><script src="map.js"></script><script src="app.js"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+</body></html>
