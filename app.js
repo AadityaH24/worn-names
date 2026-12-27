@@ -31,6 +31,7 @@ function nameCard() {
   h.push(`</ol><p class="meta">Blue is a local name. Pink is one written by outsiders. Between records, the map keeps showing the last one.</p>`);
   h.push(R.out());
   h.push(`<h3>Every name in ${yr(year)}</h3><ul class="all">${PLACES.filter(p => formAt(p, year)).map(p => [formAt(p, year)[1], p]).sort((a, b) => a[0].localeCompare(b[0])).map(([t, p]) => `<li><button class="w" data-go="${p.id}">${esc(t)}</button></li>`).join('')}</ul>`);
+  h.push(`<p class="src"><a href="https://aadityah24.github.io/worn-names/places/">Every place on its own page</a></p>`);
   return h.join('');
 }
 const chronicle = () => playing ? `<div class="live">${feed().slice(-6).reverse().map(([y, t, d]) => `<p><b>${d ? '~' : ''}${yr(y)}</b>${esc(t)}</p>`).join('') || `<p>${yr(year)}</p>`}</div>` : EVENTS.map((e, i) => `<button class="row ${e[0] > year ? 'later' : ''}" data-ev="${i}"><span>${yr(e[0])}</span><span>${esc(e[1])}${e[3] ? ` <span class="meta">(${esc(e[3])})</span>` : ''}</span></button><p class="evsrc">${inline(e[4])}</p>`).join('');
@@ -83,8 +84,11 @@ async function choose(next, st) {
   try { const im = new Image(); im.src = `maps/${id}.jpg`; await Promise.all([im.decode(), globalThis.GEO && GEO[id] ? 0 : script(`maps/${id}-geo.js`)]); if (mine !== turn) return; M = makeMap(cv, im, D, GEO[id]); M.resize(); $('load').hidden = true; dirty = true; if (tab === 'name') panel(); } catch (e) { if (mine === turn) $('load').textContent = 'The map picture did not load. The names and dates still work.'; }
 }
 $('pick').onchange = e => { history.replaceState(null, '', '#' + e.target.value); choose(e.target.value); };
-const fromHash = () => { const h = location.hash.slice(1); return MAPS[h] || h === 'island' ? h : null; };
-addEventListener('hashchange', () => { const h = fromHash(); if (h && h !== id) choose(h); });
+/* An address can name a map, a place and a year: #south/Chennai/1660 */
+const parts = () => { try { return decodeURIComponent(location.hash.slice(1)).split('/'); } catch (e) { return ['']; } };
+const fromHash = () => { const h = parts()[0]; return MAPS[h] || h === 'island' ? h : null; };
+const spot = () => { const [m, n, y] = parts(), i = MAPS[m] && n ? MAPS[m].places.findIndex(p => p.n === n) : -1; return i < 0 ? null : { sel: i, tab: 'name', year: y && isFinite(y) ? +y : MAX }; };
+addEventListener('hashchange', () => { const h = fromHash(), s = spot(); if (!h) return; if (h !== id) choose(h, s); else if (s) { if (playing) play(false); setYear(s.year, true); select(PLACES[s.sel], !!M); } });
 
 /* ---------- search ---------- */
 const lit = (t, q) => { const i = t.toLowerCase().indexOf(q.toLowerCase()); return i < 0 || !q ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length)); };
@@ -105,7 +109,7 @@ addEventListener('keydown', e => { if (e.key === '/' && !e.ctrlKey && !e.metaKey
 addEventListener('pointerdown', e => { if (!$('find').hidden && !e.target.closest('#find, #seek')) seek(false); }); addEventListener('blur', () => { if (document.activeElement?.tagName === 'IFRAME') seek(false); });
 
 const hot = globalThis.claude?.hot; hot?.snapshot?.(() => ({ id, year, tab, sel: sel && sel.id }));
-const start = d => { $('play').innerHTML = PLAY; const h = fromHash(), st = d && d.id && MAPS[d.id] && (!h || h === d.id) ? d : null; choose(h || d && d.id || 'south', st);
+const start = d => { $('play').innerHTML = PLAY; const h = fromHash(), st = d && d.id && MAPS[d.id] && (!h || h === d.id) ? d : spot(); choose(h || d && d.id || 'south', st);
   new ResizeObserver(() => { if (M) { M.resize(); dirty = true; } }).observe($('map'));
   if ('speechSynthesis' in globalThis) { load(); speechSynthesis.addEventListener?.('voiceschanged', load); } document.fonts?.ready.then(() => dirty = true); requestAnimationFrame(frame); };
 if (hot?.ready) hot.ready(start); else start(hot?.data);

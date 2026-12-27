@@ -6,6 +6,7 @@ Plain HTML and JavaScript. There is nothing to build.
 - Run it locally: `python3 -m http.server` in this folder, then open http://localhost:8000
 - Put it online: upload this whole folder to any static host (Cloudflare Pages, GitHub Pages, Netlify).
 - Check the data: `node check.js`. It fails if any name, event or power lacks a source.
+- Rebuild the page for each place and the sitemap: `node pages.js`. Do this after any change in `maps/`.
 - Add a map: copy `maps/north-east.js`, add its picture and outline files, load it in `index.html` and add it to the picker.
 
 ## Sources
