@@ -71,9 +71,9 @@ cv.addEventListener('keydown', e => { const k = { ArrowLeft: [40, 0], ArrowRight
 /* ---------- choosing a map ---------- */
 const at = y => (y - MIN) / (MAX - MIN) * 100;
 const script = u => new Promise((ok, no) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; document.head.append(s); });
-let turn = 0;
+let turn = 0; const HOME = document.title;
 async function choose(next, st) {
-  const mine = ++turn; if (playing) play(false); id = next; $('pick').value = id; const isle = id === 'island'; document.title = isle ? 'The worn island' : `Worn names: ${MAPS[id].title}`;
+  const mine = ++turn; if (playing) play(false); id = next; $('pick').value = id; const isle = id === 'island'; document.title = isle ? 'The worn island' : fromHash() ? `Old place names of ${MAPS[id].title}: Worn names` : HOME;
   $('app').hidden = isle; $('isle').hidden = !isle;
   if (isle) { if (!$('isle').querySelector('iframe')) { const f = document.createElement('iframe'); f.src = 'island/index.html'; f.title = 'The worn island'; $('isle').append(f); } return; }
   D = MAPS[id]; ({ places: PLACES, powers: POWERS, events: EVENTS, ways: WAYS } = D); MIN = D.start; byName = Object.fromEntries(PLACES.map(p => [p.n, p])); PLACES.forEach((p, i) => p.id = i); M = null; hits = mark = null; intro = !st;
