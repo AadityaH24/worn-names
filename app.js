@@ -73,9 +73,7 @@ const at = y => (y - MIN) / (MAX - MIN) * 100;
 const script = u => new Promise((ok, no) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; document.head.append(s); });
 let turn = 0; const HOME = document.title;
 async function choose(next, st) {
-  const mine = ++turn; if (playing) play(false); id = next; $('pick').value = id; const isle = id === 'island'; document.title = isle ? 'The worn island' : fromHash() ? `Old place names of ${MAPS[id].title}: Worn names` : HOME;
-  $('app').hidden = isle; $('isle').hidden = !isle;
-  if (isle) { if (!$('isle').querySelector('iframe')) { const f = document.createElement('iframe'); f.src = 'island/index.html'; f.title = 'The worn island'; $('isle').append(f); } return; }
+  const mine = ++turn; if (playing) play(false); id = next; $('pick').value = id; document.title = fromHash() ? `Old place names of ${MAPS[id].title}: Worn names` : HOME;
   D = MAPS[id]; ({ places: PLACES, powers: POWERS, events: EVENTS, ways: WAYS } = D); MIN = D.start; byName = Object.fromEntries(PLACES.map(p => [p.n, p])); PLACES.forEach((p, i) => p.id = i); M = null; hits = mark = null; intro = !st;
   const ch = PLACES.flatMap(p => p.f.slice(1).map((f, i) => [f[0], f[2] === 'abroad' ? `Outsiders write ${p.f[i][1]} as ${f[1]}.` : f[2] === 'own' ? `${p.f[i][2] === 'abroad' ? 'The local form of ' + p.f[i][1] + ' is' : p.f[i][1] + ' is recorded as'} ${f[1]}.` : `${p.f[i][1]} is renamed ${f[1]}.`, f[4]]).filter((c, i) => p.f[i][1] !== p.f[i + 1][1]));
   all = [...EVENTS.map(e => [e[0], e[1], e[3]]), ...ch].sort((a, b) => a[0] - b[0]);
@@ -86,7 +84,7 @@ async function choose(next, st) {
 $('pick').onchange = e => { history.replaceState(null, '', '#' + e.target.value); choose(e.target.value); };
 /* An address can name a map, a place and a year: #south/Chennai/1660 */
 const parts = () => { try { return decodeURIComponent(location.hash.slice(1)).split('/'); } catch (e) { return ['']; } };
-const fromHash = () => { const h = parts()[0]; return MAPS[h] || h === 'island' ? h : null; };
+const fromHash = () => { const h = parts()[0]; return MAPS[h] ? h : null; };
 const spot = () => { const [m, n, y] = parts(), i = MAPS[m] && n ? MAPS[m].places.findIndex(p => p.n === n) : -1; return i < 0 ? null : { sel: i, tab: 'name', year: y && isFinite(y) ? +y : MAX }; };
 addEventListener('hashchange', () => { const h = fromHash(), s = spot(); if (!h) return; if (h !== id) choose(h, s); else if (s) { if (playing) play(false); setYear(s.year, true); select(PLACES[s.sel], !!M); } });
 
@@ -106,7 +104,7 @@ $('find').addEventListener('keydown', e => { const bs = [...$('out').querySelect
   if (e.key === 'Escape') { seek(false); $('seek').focus(); } else if (e.key === 'Enter' && i < 0) { if (found[0] && !e.isComposing) { e.preventDefault(); go(found[0]); } }
   else if (e.key === 'ArrowDown' && bs.length) { e.preventDefault(); bs[Math.min(bs.length - 1, i + 1)].focus(); } else if (e.key === 'ArrowUp' && i >= 0) { e.preventDefault(); (bs[i - 1] || $('q')).focus(); } });
 addEventListener('keydown', e => { if (e.key === '/' && !e.ctrlKey && !e.metaKey && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || e.key === '/' && e.target.id === 'scrub') { e.preventDefault(); seek(true); } });
-addEventListener('pointerdown', e => { if (!$('find').hidden && !e.target.closest('#find, #seek')) seek(false); }); addEventListener('blur', () => { if (document.activeElement?.tagName === 'IFRAME') seek(false); });
+addEventListener('pointerdown', e => { if (!$('find').hidden && !e.target.closest('#find, #seek')) seek(false); });
 
 const hot = globalThis.claude?.hot; hot?.snapshot?.(() => ({ id, year, tab, sel: sel && sel.id }));
 const start = d => { $('play').innerHTML = PLAY; const h = fromHash(), st = d && d.id && MAPS[d.id] && (!h || h === d.id) ? d : spot(); choose(h || d && d.id || 'south', st);
