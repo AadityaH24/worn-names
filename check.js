@@ -1,5 +1,5 @@
 /* Run with: node check.js. Fails if anything on a map lacks a source, or points at something missing. */
-for (const f of ['sources', 'south', 'north', 'north-east']) require('./maps/' + f + '.js');
+for (const f of ['sources', 'south', 'north', 'north-east', 'west', 'east']) require('./maps/' + f + '.js');
 let bad = 0, n = 0; const used = {}, no = (...a) => { bad++; console.log('PROBLEM', ...a); };
 const cite = (s, where) => { n++; if (!s) return no('no source:', where); for (const k of s.split(' ')) { const b = k.split(':')[0]; if (!SOURCES[b]) no('unknown source', k, where); used[b] = (used[b] || 0) + 1; } };
 for (const id in MAPS) { const M = MAPS[id], N = new Set(M.places.map(p => p.n)); let [a, b, c, d] = M.ext; if (N.size !== M.places.length) no(id, 'duplicate place'); if (!N.has(M.open)) no(id, 'open');

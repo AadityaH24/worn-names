@@ -1,6 +1,6 @@
 # Worn names
 
-An atlas of Indian place names through time: South, North and North East India.
+An atlas of Indian place names through time: South, North, West, East and North East India.
 Plain HTML and JavaScript. There is nothing to build.
 
 - Run it locally: `python3 -m http.server` in this folder, then open http://localhost:8000
